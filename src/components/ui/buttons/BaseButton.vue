@@ -42,9 +42,8 @@ withDefaults(
 }
 
 .base-button:disabled {
-  opacity: 0.5;
+  opacity: 0.7;
   cursor: not-allowed;
-  filter: grayscale(100%);
   box-shadow: none;
 }
 
