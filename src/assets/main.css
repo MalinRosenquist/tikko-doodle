@@ -9,9 +9,11 @@
   --earth-brown: rgb(92, 64, 32);
   --dark-brown: rgb(51, 34, 17);
   --sun-yellow: rgb(255, 223, 0);
+  --sky-blue: rgb(139, 190, 236);
   --light-surface: rgb(255, 241, 233);
 
   /* FONT SIZES */
+  --font-size-xsmall: 0.75rem;
   --font-size-small: 0.875rem;
   --font-size-medium: 1rem;
   --font-size-large: 1.25rem;
