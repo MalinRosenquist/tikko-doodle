@@ -29,6 +29,11 @@ import CloverIcon from '@/assets/icons/clover.svg';
 
 <style scoped>
 .progress-panel {
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,7 +55,8 @@ import CloverIcon from '@/assets/icons/clover.svg';
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.4rem;
+  width: 100%;
 }
 
 .scene-name {
@@ -70,10 +76,34 @@ import CloverIcon from '@/assets/icons/clover.svg';
 
 .bar-wrapper {
   position: relative;
+  padding: 0.4rem 0;
+  margin-right: 15px;
+  width: 80%;
 }
 
 .progress-bar {
+  display: block;
   font-size: var(--font-size-xsmall);
+  appearance: none;
+  border: none;
+  width: 100%;
+  height: 7px;
+  --fil-radius: 5px 0 0 5px;
+  --fill-color: #3ca748;
+}
+
+.progress-bar::-webkit-progress-bar {
+  background-color: rgba(126, 124, 123, 0.18);
+}
+
+.progress-bar::-webkit-progress-value {
+  background-color: var(--fill-color);
+  border-radius: var(--fil-radius);
+}
+
+.progress-bar::-moz-progress-bar {
+  background-color: var(--fill-color);
+  border-radius: var(--fil-radius);
 }
 
 .clover-icon {

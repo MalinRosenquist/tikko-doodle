@@ -6,36 +6,26 @@ import ProgressPanel from './ui/ProgressPanel.vue';
 
 <template>
   <footer class="game-footer">
-    <div class="button-container">
-      <BaseButton variant="menu" iconOnly :ariaLabel="'icon'">
-        <ArrowUpIcon />
-      </BaseButton>
-    </div>
-    <div>
-      <ProgressPanel />
-    </div>
-    <div class="button-container">
-      <BaseButton variant="menu" iconOnly :ariaLabel="'icon'">
-        <ArrowUpIcon />
-      </BaseButton>
-    </div>
+    <BaseButton variant="menu" iconOnly :ariaLabel="'icon'">
+      <ArrowUpIcon />
+    </BaseButton>
+
+    <ProgressPanel />
+
+    <BaseButton variant="menu" iconOnly :ariaLabel="'icon'">
+      <ArrowUpIcon />
+    </BaseButton>
   </footer>
 </template>
 
 <style scoped>
 .game-footer {
   position: relative;
-  background-color: var(--grass-green);
+  background-color: var(--dark-brown);
   padding: 10px;
   text-align: center;
   display: flex;
   justify-content: space-around;
   align-items: center;
-}
-
-.button-container {
-  display: flex;
-  align-self: flex-end;
-  padding-bottom: 8px;
 }
 </style>
