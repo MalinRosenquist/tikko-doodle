@@ -22,7 +22,7 @@ import GameFooter from './GameFooter.vue';
   height: 100svh;
   min-width: 320px;
   min-height: 600px;
-  background-color: red;
+  background-color: var(--grass-green);
 }
 
 @media (min-width: 769px) {

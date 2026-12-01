@@ -4,7 +4,9 @@ import GameEntity from './GameEntity.vue';
 
 <template>
   <main class="game-scene">
-    <GameEntity />
+    <div class="stage">
+      <GameEntity />
+    </div>
   </main>
 </template>
 
@@ -12,9 +14,18 @@ import GameEntity from './GameEntity.vue';
 .game-scene {
   position: relative;
   flex: 1;
-  background-image: url('/images/backgrounds/scene-1.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
+  container-type: size;
+}
+
+.stage {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1 / 1;
+  background-image: url('/images/backgrounds/scene-2.svg');
+  background-size: 100% 100%;
 }
 </style>
