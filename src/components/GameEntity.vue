@@ -22,12 +22,12 @@ const formattedAltText = computed(() => {
 <style scoped>
 .game-entity {
   position: absolute;
-  bottom: 60px;
   left: 50%;
-  transform: translateX(-50%);
+  top: 60%;
+  transform: translate(-50%, -50%);
 }
 
 .game-entity-image {
-  width: 100px;
+  width: 50px;
 }
 </style>
