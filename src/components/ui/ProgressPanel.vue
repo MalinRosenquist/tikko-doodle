@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import ProgressButton from './buttons/ProgressButton.vue';
 import CloverIcon from '@/assets/icons/clover.svg';
+import CoinIcon from '@/assets/icons/coin.svg';
+import StageStars from './progress-panel/StageStars.vue';
+import TimeIcon from '@/assets/icons/clock.svg';
+import { useGameStore } from '@/game/game';
+
+const gameStore = useGameStore();
 </script>
 
 <template>
@@ -9,12 +15,12 @@ import CloverIcon from '@/assets/icons/clover.svg';
       <span class="scene-name">Sunflower</span>
       <div class="generator">
         <div class="income-wrapper">
-          <span class="income-icon">🪙</span>
+          <span class="income-icon"><CoinIcon /></span>
           <span class="income">+2</span>
         </div>
-        <span>⭐⭐⭐⭐⭐</span>
+        <StageStars :total="gameStore.totalStages" :completed="gameStore.completedStages" />
         <div class="time-wrapper">
-          <span class="time-icon">⏳</span>
+          <span class="time-icon"><TimeIcon /></span>
           <span class="time">10s</span>
         </div>
       </div>
@@ -29,11 +35,7 @@ import CloverIcon from '@/assets/icons/clover.svg';
 
 <style scoped>
 .progress-panel {
-  position: absolute;
-  bottom: 0;
-  margin-bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-top: -100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -126,4 +128,14 @@ import CloverIcon from '@/assets/icons/clover.svg';
 .time {
   font-size: var(--font-size-xsmall);
 }
+
+.time-icon {
+  color: var(--font-color)
+}
+
+.time-icon, .income-icon {
+  width: 15px;
+  height: 15px;
+}
+
 </style>

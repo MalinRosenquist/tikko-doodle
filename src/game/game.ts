@@ -54,6 +54,17 @@ export const useGameStore = defineStore('game', () => {
     }
   });
 
+const totalStages = computed(() => config.scenes[currentScene.value].stages.length);
+
+  const completedStages = computed(() => {
+
+    if (isReadyToAdvance.value) {
+      return currentStage.value + 1;
+    } else {
+      return currentStage.value;
+    }
+  });
+
   function earnCoins() {
     currentCoins.value += config.scenes[currentScene.value].clickReward;
   }
@@ -116,6 +127,8 @@ export const useGameStore = defineStore('game', () => {
     currentCoins,
     currentScene,
     currentStage,
+    totalStages,
+    completedStages,
     purchasedSubSteps,
     subStepCost,
     advanceCost,
