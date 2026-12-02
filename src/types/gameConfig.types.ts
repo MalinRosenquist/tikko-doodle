@@ -3,13 +3,16 @@ export type SceneId = 'sunflower' | 'tomato' | 'pumpkin';
 // Configuration for each scene in the game
 export interface SceneConfig {
   name: string;
-  clickReward: number;
   advanceMultiplier: number;
   stages: StageConfig[];
 }
 
 // Configuration for each stage within a scene
 export interface StageConfig {
+  income: {
+    clickReward: number;
+    growthFactor: number;
+  };
   subStep: {
     subStepCost: number;
     growthFactor: number;
