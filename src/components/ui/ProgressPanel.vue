@@ -25,7 +25,11 @@ const gameStore = useGameStore();
         </div>
       </div>
       <div class="bar-wrapper">
-        <progress class="progress-bar" value="70" max="100"></progress>
+        <progress
+          class="progress-bar"
+          :value="gameStore.purchasedSubSteps"
+          :max="gameStore.maxSubStepsForCurrentStage"
+        ></progress>
         <div class="clover-icon"><CloverIcon /></div>
       </div>
     </div>
@@ -130,12 +134,12 @@ const gameStore = useGameStore();
 }
 
 .time-icon {
-  color: var(--font-color)
+  color: var(--font-color);
 }
 
-.time-icon, .income-icon {
+.time-icon,
+.income-icon {
   width: 15px;
   height: 15px;
 }
-
 </style>

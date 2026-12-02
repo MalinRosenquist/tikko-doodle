@@ -54,10 +54,13 @@ export const useGameStore = defineStore('game', () => {
     }
   });
 
-const totalStages = computed(() => config.scenes[currentScene.value].stages.length);
+  const totalStages = computed(() => config.scenes[currentScene.value].stages.length);
+
+  const maxSubStepsForCurrentStage = computed(() => {
+    return config.requiredSubSteps[currentStage.value] ?? 1;
+  });
 
   const completedStages = computed(() => {
-
     if (isReadyToAdvance.value) {
       return currentStage.value + 1;
     } else {
@@ -129,6 +132,7 @@ const totalStages = computed(() => config.scenes[currentScene.value].stages.leng
     currentStage,
     totalStages,
     completedStages,
+    maxSubStepsForCurrentStage,
     purchasedSubSteps,
     subStepCost,
     advanceCost,
