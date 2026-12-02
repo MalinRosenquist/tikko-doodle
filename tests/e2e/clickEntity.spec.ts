@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { config } from '@/game/gameConfig';
 
 test('shows currencies, plant, panel and buy button on load', async ({ page }) => {
   await page.goto('/');
