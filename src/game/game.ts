@@ -2,7 +2,12 @@ import { ref, computed } from 'vue';
 import { defineStore } from 'pinia';
 import type { SceneId } from '@/types/gameConfig.types';
 import { config } from '@/game/gameConfig';
-import { calculateSubStepCost, calculateAdvanceCost, getNextScene } from './gameMath';
+import {
+  calculateSubStepCost,
+  calculateAdvanceCost,
+  getNextScene,
+  calculateClickIncome,
+} from './gameMath';
 
 export const useGameStore = defineStore('game', () => {
   const playerName = ref('');
@@ -64,8 +69,22 @@ export const useGameStore = defineStore('game', () => {
     }
   });
 
+  const incomePerClick = computed(() => {
+    const stage = config.scenes[currentScene.value].stages[currentStage.value];
+
+    if (!stage) {
+      return 0;
+    }
+
+    return calculateClickIncome(
+      stage.income.clickReward,
+      stage.income.growthFactor,
+      purchasedSubSteps.value,
+    );
+  });
+
   function earnCoins() {
-    currentCoins.value += config.scenes[currentScene.value].clickReward;
+    currentCoins.value += incomePerClick.value;
   }
 
   function purchaseSubStep() {
@@ -134,6 +153,7 @@ export const useGameStore = defineStore('game', () => {
     subStepCost,
     advanceCost,
     isReadyToAdvance,
+    incomePerClick,
     earnCoins,
     purchaseSubStep,
     purchaseAdvance,

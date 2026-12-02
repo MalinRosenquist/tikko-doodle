@@ -16,7 +16,7 @@ const gameStore = useGameStore();
       <div class="generator">
         <div class="income-wrapper">
           <span class="income-icon"><CoinIcon /></span>
-          <span class="income">+2</span>
+          <span class="income">+{{ gameStore.incomePerClick }}</span>
         </div>
         <StageStars :total="gameStore.totalStages" :completed="gameStore.completedStages" />
         <div class="time-wrapper">

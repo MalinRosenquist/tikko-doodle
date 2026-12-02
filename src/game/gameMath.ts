@@ -8,8 +8,15 @@ export function calculateAdvanceCost(lastSubStepCost: number, advanceMultiplier:
   return Math.round(lastSubStepCost * advanceMultiplier);
 }
 
-export function getNextScene(currentScene: SceneId, sceneOrder: SceneId[]): SceneId {
+export function calculateClickIncome(
+  baseReward: number,
+  growthFactor: number,
+  purchasedSubSteps: number,
+): number {
+  return Math.round(baseReward * Math.pow(growthFactor, purchasedSubSteps));
+}
 
+export function getNextScene(currentScene: SceneId, sceneOrder: SceneId[]): SceneId {
   const currentSceneIndex = sceneOrder.indexOf(currentScene);
   let nextScene = currentSceneIndex + 1;
 

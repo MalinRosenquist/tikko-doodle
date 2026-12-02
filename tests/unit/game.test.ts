@@ -17,8 +17,14 @@ describe('Game Store', () => {
   it('should increase earnings when earnCoins is called', () => {
     const store = useGameStore();
     store.currentScene = 'sunflower';
+
+    const startingCoins = store.currentCoins;
+    const expectedEarnings = store.incomePerClick;
+
     store.earnCoins();
-    expect(store.currentCoins).toBe(config.scenes[store.currentScene].clickReward);
+
+    expect(store.currentCoins).toBe(startingCoins + expectedEarnings);
+    expect(store.currentCoins).toBeGreaterThan(startingCoins);
   });
 
   it('should not allow purchasing sub-steps if the player has insufficient coins', () => {
