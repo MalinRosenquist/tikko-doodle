@@ -8,7 +8,7 @@ export const config: GameConfig = {
   scenes: {
     sunflower: {
       name: 'Sunflower',
-      clickReward: 1,
+      clickReward: 100,
       advanceMultiplier: 5,
       stages: [
         {
