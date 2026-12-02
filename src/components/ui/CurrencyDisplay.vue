@@ -25,7 +25,7 @@ defineProps<{
       <CloverIcon />
     </div>
     <span data-testid="clover-display" class="currency-value" aria-label="Current clovers">
-      {{ store.currentCoins }}
+      {{ store.currentClovers }}
     </span>
   </div>
 </template>

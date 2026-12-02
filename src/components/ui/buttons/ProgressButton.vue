@@ -8,6 +8,7 @@ const gameStore = useGameStore();
 
 <template>
   <BaseButton
+    data-testid="purchase-advance-button"
     variant="advance"
     :disabled="gameStore.currentCoins < gameStore.advanceCost"
     :ariaLabel="`Purchase advance for ${gameStore.advanceCost} coins`"
@@ -17,6 +18,7 @@ const gameStore = useGameStore();
     <CoinIcon /><span class="button-text"> {{ gameStore.advanceCost }}</span></BaseButton
   >
   <BaseButton
+    data-testid="purchase-sub-step-button"
     variant="action"
     :disabled="gameStore.currentCoins < gameStore.subStepCost"
     :ariaLabel="`Purchase sub-step for ${gameStore.subStepCost} coins`"

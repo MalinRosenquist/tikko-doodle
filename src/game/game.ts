@@ -7,6 +7,7 @@ import { calculateSubStepCost, calculateAdvanceCost, getNextScene } from './game
 export const useGameStore = defineStore('game', () => {
   const playerName = ref('');
   const currentCoins = ref(0);
+  const currentClovers = ref(0);
   const currentScene = ref<SceneId>('sunflower');
   const currentStage = ref(0);
   const purchasedSubSteps = ref(0);
@@ -123,6 +124,7 @@ export const useGameStore = defineStore('game', () => {
   return {
     playerName,
     currentCoins,
+    currentClovers,
     currentScene,
     currentStage,
     totalStages,

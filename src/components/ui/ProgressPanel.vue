@@ -10,7 +10,7 @@ const gameStore = useGameStore();
 </script>
 
 <template>
-  <div class="progress-panel">
+  <div data-testid="progress-panel" class="progress-panel">
     <div class="panel-info">
       <span class="scene-name">Sunflower</span>
       <div class="generator">
@@ -26,6 +26,7 @@ const gameStore = useGameStore();
       </div>
       <div class="bar-wrapper">
         <progress
+          data-testid="progress-bar"
           class="progress-bar"
           :value="gameStore.purchasedSubSteps"
           :max="gameStore.maxSubStepsForCurrentStage"
