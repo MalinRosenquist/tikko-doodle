@@ -12,8 +12,9 @@ export const useGameStore = defineStore('game', () => {
   const purchasedSubSteps = ref(0);
 
   const subStepCost = computed(() => {
-    const stage = config.scenes[currentScene.value].stages[currentStage.value]; // If the stage is undefined, return early
+    const stage = config.scenes[currentScene.value].stages[currentStage.value];
 
+    // If the stage is undefined, return early
     if (!stage) {
       return 0;
     }
@@ -44,21 +45,15 @@ export const useGameStore = defineStore('game', () => {
     return calculateAdvanceCost(lastSubStepCost, scene.advanceMultiplier);
   });
 
-  const isReadyToAdvance = computed(() => {
-    const maxSubStepsForStage = config.requiredSubSteps[currentStage.value];
-
-    if (maxSubStepsForStage === undefined) {
-      return false;
-    } else {
-      return purchasedSubSteps.value >= maxSubStepsForStage;
-    }
-  });
-
-  const totalStages = computed(() => config.scenes[currentScene.value].stages.length);
-
   const maxSubStepsForCurrentStage = computed(() => {
     return config.requiredSubSteps[currentStage.value] ?? 1;
   });
+
+  const isReadyToAdvance = computed(() => {
+    return purchasedSubSteps.value >= maxSubStepsForCurrentStage.value;
+  });
+
+  const totalStages = computed(() => config.scenes[currentScene.value].stages.length);
 
   const completedStages = computed(() => {
     if (isReadyToAdvance.value) {
