@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ArrowUpIcon from '@/assets/icons/arrow-up.svg';
 import BaseButton from './ui/buttons/BaseButton.vue';
-import ProgressPanel from './ui/ProgressPanel.vue';
+import ProgressPanel from './ui/progress-panel/ProgressPanel.vue';
 </script>
 
 <template>
