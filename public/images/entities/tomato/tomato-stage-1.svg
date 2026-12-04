@@ -1,0 +1,23 @@
+<svg width="327" height="355" viewBox="0 0 327 355" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_516)">
+<g filter="url(#filter0_i_1_516)">
+<path d="M184.962 323.788C189.121 332.46 185.207 342.984 176.22 347.295C167.233 351.605 156.576 348.069 152.416 339.398C148.257 330.726 147.016 301.78 150.273 293.195C159.874 294.911 180.802 315.116 184.962 323.788Z" fill="#F8F5B4"/>
+</g>
+<path d="M150.596 293.772C152.835 294.281 155.711 295.764 158.879 297.894C162.23 300.148 165.858 303.089 169.321 306.252C172.784 309.415 176.075 312.793 178.758 315.917C181.447 319.049 183.5 321.897 184.511 324.005C188.543 332.412 184.757 342.645 176.004 346.844C167.251 351.042 156.9 347.589 152.867 339.182C151.86 337.082 151.011 333.706 150.363 329.649C149.716 325.604 149.274 320.924 149.063 316.242C148.852 311.56 148.873 306.885 149.148 302.851C149.407 299.054 149.888 295.864 150.596 293.772Z" stroke="#AE4C2E"/>
+</g>
+<defs>
+<filter id="filter0_i_1_516" x="148.421" y="293.195" width="38.2032" height="59.9359" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_1_516"/>
+</filter>
+<clipPath id="clip0_1_516">
+<rect width="327" height="355" fill="white"/>
+</clipPath>
+</defs>
+</svg>
