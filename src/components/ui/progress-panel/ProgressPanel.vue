@@ -14,12 +14,8 @@ const autoClickerIsActive = false;
 <template>
   <div data-testid="progress-panel" class="progress-panel">
     <div class="panel-info">
-      <span class="scene-name">Sunflower</span>
+      <span class="scene-name">{{ gameStore.currentScene }}</span>
       <div class="generator">
-        <!-- <div class="income-wrapper">
-          <span class="income-icon"><CoinIcon /></span>
-          <span class="income">+{{ gameStore.incomePerClick }}</span>
-        </div> -->
         <ClickIncome :incomePerClick="gameStore.incomePerClick" />
         <StageStars :total="gameStore.totalStages" :completed="gameStore.completedStages" />
         <AutoClickerStatus :autoClickerIsActive="autoClickerIsActive" />
