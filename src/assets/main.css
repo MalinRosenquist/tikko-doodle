@@ -6,6 +6,7 @@
 
   /* COLORS */
   --font-color: rgb(43, 11, 11);
+  --icon-stroke-muted: rgba(71, 63, 63, 0.5);
   --grass-green: rgb(47, 143, 53, 5);
   --grass-green-dark: rgb(13, 71, 17);
   --earth-brown: rgb(92, 64, 32);
@@ -13,7 +14,7 @@
   --sun-yellow: rgb(255, 223, 0);
   --sky-blue: rgb(139, 190, 236);
   --light-surface: rgb(255, 241, 233);
-  --star-border: rgb(168, 81, 10);;
+  --star-border: rgb(168, 81, 10, 0.6);
 
   /* FONT SIZES */
   --font-size-xsmall: 0.75rem;
