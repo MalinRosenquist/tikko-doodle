@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { formatNumber, getSuffix } from '../../src/game/formatNumber';
 
 describe('formatNumber', () => {
+  it('returns non-finite values as text', () => {
+    expect(formatNumber(Infinity)).toBe('∞');
+  });
+
   it('floors values below 1000', () => {
     expect(formatNumber(999.9)).toBe('999');
   });
@@ -16,7 +20,7 @@ describe('formatNumber', () => {
     expect(formatNumber(1999)).toBe('1.99K');
   });
 
-  it('uses the largest available suffix for very large values', () => {
+  it('uses letter pairs beyond T', () => {
     expect(formatNumber(1e60)).toBe('1.00ap');
     expect(formatNumber(1e63)).toBe('1.00aq');
   });
