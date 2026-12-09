@@ -21,6 +21,7 @@ export interface StageConfig {
 
 export interface GameConfig {
   requiredSubSteps: number[];
+  cloverPerAdvance: number;
   sceneOrder: SceneId[];
   scenes: Record<SceneId, SceneConfig>;
 }

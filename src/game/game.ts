@@ -110,8 +110,10 @@ export const useGameStore = defineStore('game', () => {
 
   function purchaseAdvance() {
     const stage = config.scenes[currentScene.value].stages[currentStage.value];
-    const maxSubStepsForStage = config.requiredSubSteps[currentStage.value]; // If the stage is undefined, return early
+    const maxSubStepsForStage = config.requiredSubSteps[currentStage.value];
+    const cloverPerAdvance = config.cloverPerAdvance;
 
+    // If the stage is undefined, return early
     if (!stage) {
       return;
     }
@@ -128,9 +130,11 @@ export const useGameStore = defineStore('game', () => {
 
     currentCoins.value -= advanceCost.value;
     purchasedSubSteps.value = 0;
+    currentClovers.value += cloverPerAdvance;
 
-    const isLastStage = currentStage.value === config.requiredSubSteps.length - 1; // If the current stage is not the last stage, advance to the next stage
+    const isLastStage = currentStage.value === config.requiredSubSteps.length - 1;
 
+    // If the current stage is not the last stage, advance to the next stage
     if (!isLastStage) {
       currentStage.value += 1;
       return;

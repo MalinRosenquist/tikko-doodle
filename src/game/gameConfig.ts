@@ -2,6 +2,7 @@ import type { GameConfig } from '../types/gameConfig.types';
 
 export const config: GameConfig = {
   requiredSubSteps: [5, 10, 15, 20, 25],
+  cloverPerAdvance: 1,
 
   sceneOrder: ['sunflower', 'tomato', 'pumpkin'],
 

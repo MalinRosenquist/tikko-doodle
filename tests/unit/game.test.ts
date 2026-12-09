@@ -116,6 +116,7 @@ describe('Game Store', () => {
     expect(store.currentStage).toBe(1);
     expect(store.purchasedSubSteps).toBe(0);
     expect(store.currentCoins).toBe(0);
+    expect(store.currentClovers).toBe(config.cloverPerAdvance);
   });
 
   it('should transition to the next scene when advancing from the last stage', () => {
