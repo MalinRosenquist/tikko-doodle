@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CoinIcon from '@/assets/icons/coin.svg';
+import { formatNumber } from '@/game/formatNumber';
 
 defineProps<{
   incomePerClick: number;
@@ -9,7 +10,7 @@ defineProps<{
 <template>
   <div class="income-wrapper">
     <span class="income-icon"><CoinIcon /></span>
-    <span class="income">+{{ incomePerClick }}</span>
+    <span class="income">+{{ formatNumber(incomePerClick) }}</span>
   </div>
 </template>
 

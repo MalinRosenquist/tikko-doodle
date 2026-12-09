@@ -2,6 +2,7 @@
 import CoinIcon from '@/assets/icons/coin.svg';
 import CloverIcon from '@/assets/icons/clover.svg';
 import { useGameStore } from '@/game/game';
+import { formatNumber } from '@/game/formatNumber';
 
 const store = useGameStore();
 
@@ -16,7 +17,7 @@ defineProps<{
       <CoinIcon />
     </div>
     <span data-testid="coin-display" class="currency-value" aria-label="Current coins">
-      {{ store.currentCoins }}
+      {{ formatNumber(store.currentCoins) }}
     </span>
   </div>
 
@@ -25,7 +26,7 @@ defineProps<{
       <CloverIcon />
     </div>
     <span data-testid="clover-display" class="currency-value" aria-label="Current clovers">
-      {{ store.currentClovers }}
+      {{ formatNumber(store.currentClovers) }}
     </span>
   </div>
 </template>

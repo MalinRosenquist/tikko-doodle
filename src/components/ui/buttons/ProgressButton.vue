@@ -2,6 +2,7 @@
 import { useGameStore } from '@/game/game.ts';
 import CoinIcon from '@/assets/icons/coin.svg';
 import BaseButton from './BaseButton.vue';
+import { formatNumber } from '@/game/formatNumber.ts';
 
 const gameStore = useGameStore();
 </script>
@@ -15,7 +16,9 @@ const gameStore = useGameStore();
     @click="gameStore.purchaseAdvance"
     v-if="gameStore.isReadyToAdvance"
   >
-    <CoinIcon /><span class="button-text"> {{ gameStore.advanceCost }}</span></BaseButton
+    <CoinIcon /><span class="button-text">
+      {{ formatNumber(gameStore.advanceCost) }}</span
+    ></BaseButton
   >
   <BaseButton
     data-testid="purchase-sub-step-button"
@@ -25,7 +28,9 @@ const gameStore = useGameStore();
     @click="gameStore.purchaseSubStep"
     v-else
   >
-    <CoinIcon /><span class="button-text"> {{ gameStore.subStepCost }}</span></BaseButton
+    <CoinIcon /><span class="button-text">
+      {{ formatNumber(gameStore.subStepCost) }}</span
+    ></BaseButton
   >
 </template>
 
